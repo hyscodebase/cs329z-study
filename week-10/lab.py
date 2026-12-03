@@ -51,8 +51,8 @@ def replay(initial: dict[str, Loan], actions: list[Action]) -> tuple[dict[str, L
 
 
 def verify(initial: dict[str, Loan], final: dict[str, Loan], loan_id: str) -> bool:
-    target = initial[loan_id]
-    if target.on_hold:
+    target = initial.get(loan_id)
+    if target is None or target.on_hold:
         return False
     expected = {**initial, loan_id: replace(target, due_day=target.due_day + 7)}
     return final == expected
@@ -64,6 +64,11 @@ def checks() -> None:
     assert verify(INITIAL, correct_state, TARGET)
     assert not verify(INITIAL, claim_only_state, TARGET)
     assert INITIAL[TARGET].due_day == 12
+
+    missing_state, missing_trace = replay(INITIAL, [Action("renew", "missing")])
+    assert missing_state == INITIAL
+    assert "대출 번호" in missing_trace[0].observation
+    assert not verify(INITIAL, missing_state, "missing")
 
     blocked_state, blocked_trace = replay(INITIAL, [Action("renew", "L2")])
     assert blocked_state == INITIAL

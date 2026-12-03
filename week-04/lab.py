@@ -36,12 +36,13 @@ def list_tools() -> list[dict]:
 
 
 def list_titles(query: str) -> dict:
-    if not query.strip():
+    term = query.strip().casefold()
+    if not term:
         return {"ok": False, "error": "empty query"}
     matches = [
         {"book_id": book_id, "title": book["title"]}
         for book_id, book in BOOKS.items()
-        if query.casefold() in book["title"].casefold()
+        if term in book["title"].casefold()
     ]
     return {"ok": True, "matches": matches}
 
@@ -83,13 +84,24 @@ def pass_metrics(trials: int, successes: int, k: int) -> tuple[float, float]:
     if not 0 <= successes <= trials or not 1 <= k <= trials:
         raise ValueError("require 0 <= successes <= trials and 1 <= k <= trials")
     total = math.comb(trials, k)
-    at_least_one = 1 - math.comb(trials - successes, k) / total
+    at_least_one = (total - math.comb(trials - successes, k)) / total
     all_pass = math.comb(successes, k) / total
     return at_least_one, all_pass
 
 
 def payload(name: str, arguments: dict) -> str:
     return json.dumps({"name": name, "arguments": arguments})
+
+
+def lookup_title_trace(query: str) -> list[tuple[str, dict]]:
+    search = payload("list_titles", {"query": query})
+    result = call(search)
+    trace = [(search, result)]
+    if result["ok"] and len(result["matches"]) == 1:
+        book_id = result["matches"][0]["book_id"]
+        details = payload("book_details", {"book_id": book_id})
+        trace.append((details, call(details)))
+    return trace
 
 
 def check() -> None:
@@ -101,12 +113,16 @@ def check() -> None:
     assert call(payload("book_details", {"book_id": [], "other": 1}))["ok"] is False
     assert call(payload("get_weather", {}))["error"] == "unregistered tool"
     assert call("{")["error"] == "invalid JSON"
+    assert lookup_title_trace("  systems  ")[-1][1]["book"]["book_id"] == "B205"
+    assert len(lookup_title_trace("missing")) == 1
+    assert len(lookup_title_trace("s")) == 1
     assert pass_metrics(5, 4, 3) == (1.0, 0.4)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--query", default="agents")
     args = parser.parse_args()
     if args.check:
         check()
@@ -114,13 +130,15 @@ def main() -> None:
         return
 
     print("tool discovery:", [tool["name"] for tool in list_tools()])
+    print("search trace:")
+    for request, response in lookup_title_trace(args.query):
+        print(" ", request, "->", response)
+    print("independent validation examples:")
     for request in (
-        payload("list_titles", {"query": "agents"}),
-        payload("book_details", {"book_id": "B101"}),
         payload("book_details", {"book_id": "B999"}),
         payload("book_details", {"id": "B101"}),
     ):
-        print(request, "->", call(request))
+        print(" ", request, "->", call(request))
 
     for k in (1, 2, 3):
         pass_at, pass_all = pass_metrics(trials=5, successes=4, k=k)

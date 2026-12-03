@@ -42,10 +42,13 @@ def rank_scores(scores: dict[str, float]) -> list[str]:
 
 
 def rank_bm25(query: str, documents: dict[str, str], k1: float = 1.2, b: float = 0.75) -> list[str]:
-    terms = set(tokenize(query))
+    terms = sorted(set(tokenize(query)))
     token_counts = {key: Counter(tokenize(text)) for key, text in documents.items()}
     lengths = {key: counts.total() for key, counts in token_counts.items()}
-    average_length = sum(lengths.values()) / len(lengths)
+    total_length = sum(lengths.values())
+    if not terms or not total_length:
+        return []
+    average_length = total_length / len(lengths)
     document_frequencies = {
         term: sum(1 for counts in token_counts.values() if counts[term])
         for term in terms
@@ -54,13 +57,15 @@ def rank_bm25(query: str, documents: dict[str, str], k1: float = 1.2, b: float =
     scores = {}
     for key, counts in token_counts.items():
         score = 0.0
+        length_adjustment = 1 - b + b * lengths[key] / average_length
         for term in terms:
             frequency = counts[term]
+            if not frequency:
+                continue
             document_frequency = document_frequencies[term]
             inverse_frequency = math.log1p(
                 (len(documents) - document_frequency + 0.5) / (document_frequency + 0.5)
             )
-            length_adjustment = 1 - b + b * lengths[key] / average_length
             score += inverse_frequency * frequency * (k1 + 1) / (frequency + k1 * length_adjustment)
         scores[key] = score
     return rank_scores(scores)
@@ -88,6 +93,8 @@ def fuse_rrf(ranks: list[list[str]], rank_constant: int = 60) -> list[str]:
 
 
 def retrieval_metrics(ranked: list[str], relevant: set[str], k: int) -> dict[str, float]:
+    if not relevant or k < 1:
+        raise ValueError("retrieval metrics require at least one relevant document and k >= 1")
     top = ranked[:k]
     hits = set(top) & relevant
     first_hit = next((rank for rank, key in enumerate(top, start=1) if key in relevant), None)
@@ -101,6 +108,9 @@ def retrieval_metrics(ranked: list[str], relevant: set[str], k: int) -> dict[str
 def check() -> None:
     assert rank_bm25("AQ42", DOCUMENTS)[:2] == ["aid-guide", "aid-june"]
     assert rank_bm25("subsidy", DOCUMENTS) == []
+    assert rank_bm25("test", {}) == []
+    assert rank_bm25("test", {"empty": ""}) == []
+    assert rank_bm25("test", {"empty": "", "example": "test"}, b=1) == ["example"]
     assert "grant-guide" in rank_concepts("subsidy", DOCUMENTS)
     assert fuse_rrf([["b", "a"], ["a", "c"]])[0] == "a"
     assert retrieval_metrics(["A", "B", "C"], {"B", "D"}, 3) == {

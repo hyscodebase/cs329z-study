@@ -21,6 +21,8 @@ def mock_judge(first: Candidate, second: Candidate) -> str:
 
 
 def order_audit(left: Candidate, right: Candidate) -> tuple[str, str, bool]:
+    if left.label == right.label:
+        raise ValueError("Candidate labels must be distinct.")
     first_verdict = mock_judge(left, right)
     swapped_verdict = mock_judge(right, left)
     return first_verdict, swapped_verdict, first_verdict == swapped_verdict
@@ -30,7 +32,8 @@ def pass_metrics(n: int, c: int, k: int) -> tuple[float, float]:
     if not (0 <= c <= n and 1 <= k <= n):
         raise ValueError("Expected 0 <= c <= n and 1 <= k <= n.")
     total = comb(n, k)
-    return 1 - comb(n - c, k) / total, comb(c, k) / total
+    with_at_least_one_success = total - comb(n - c, k)
+    return with_at_least_one_success / total, comb(c, k) / total
 
 
 def agent_metrics(task_success_counts: tuple[int, ...], n: int, k: int) -> tuple[float, float, float]:
@@ -52,6 +55,7 @@ def checks() -> None:
     assert pass_metrics(4, 4, 4) == (1.0, 1.0)
     assert pass_metrics(4, 0, 2) == (0.0, 0.0)
     assert all(isclose(value, 0.5) for value in pass_metrics(4, 2, 1))
+    assert pass_metrics(10**18, 1, 1) == (1e-18, 1e-18)
     a_mean, a_any, a_all = agent_metrics((2, 2), 4, 2)
     b_mean, b_any, b_all = agent_metrics((4, 0), 4, 2)
     assert a_mean == b_mean == 0.5

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+from graphlib import TopologicalSorter
 
 
 @dataclass(frozen=True)
@@ -23,6 +24,14 @@ class Ledger:
 
     def __init__(self, assignments: tuple[Assignment, ...]) -> None:
         self.assignments = {task.name: task for task in assignments}
+        if len(self.assignments) != len(assignments):
+            raise ValueError("같은 이름의 작업은 한 번만 정의해야 합니다")
+        dependencies = {task.name: task.requires for task in assignments}
+        unknown = {name for required in dependencies.values() for name in required}
+        unknown.difference_update(self.assignments)
+        if unknown:
+            raise ValueError(f"정의되지 않은 선행 작업: {', '.join(sorted(unknown))}")
+        TopologicalSorter(dependencies).prepare()
         self.owners: dict[str, str] = {}
         self.completed: dict[str, Artifact] = {}
 
@@ -49,6 +58,8 @@ class Ledger:
 
     def report(self) -> Artifact:
         dependencies = self.assignments["보고서"].requires
+        if any(task not in self.completed for task in dependencies):
+            raise ValueError("보고서에 필요한 선행 작업이 아직 완료되지 않았습니다")
         artifacts = [self.completed[task] for task in dependencies]
         return Artifact(
             statement=" / ".join(artifact.statement for artifact in artifacts),
@@ -81,10 +92,28 @@ def demonstrate() -> None:
 
 
 def check() -> None:
+    invalid_workflows = (
+        (Assignment("일정"), Assignment("일정")),
+        (Assignment("일정", ("미정의",)),),
+        (Assignment("일정", ("장소",)), Assignment("장소", ("일정",))),
+    )
+    for invalid in invalid_workflows:
+        try:
+            Ledger(invalid)
+        except ValueError:
+            continue
+        raise AssertionError(f"잘못된 작업 구성이 기록됐습니다: {invalid!r}")
+
     ledger = Ledger(TASKS)
     assert ledger.claim("일정", "가")
     assert not ledger.claim("일정", "나")
     assert not ledger.claim("보고서", "다")
+    try:
+        ledger.report()
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("선행 작업 없이 보고서를 합쳤습니다")
     assert not ledger.finish("일정", "나", SCHEDULE)
     assert not ledger.finish("일정", "가", Artifact("근거 미검증", ""))
     assert not ledger.release("일정", "나")

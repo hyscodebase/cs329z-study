@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
-from math import isclose
+from math import isclose, isfinite
 from statistics import mean, pstdev
 
 
@@ -53,11 +53,15 @@ def scores(rule: Rule, examples: tuple[Example, ...]) -> tuple[bool, ...]:
 
 def select(rules: tuple[Rule, ...], dev: tuple[Example, ...]) -> Rule:
     # 동점이면 rules에 먼저 지정한 기준선 후보를 선택한다.
+    if not rules or not dev:
+        raise ValueError("후보와 dev 예제가 모두 필요합니다")
     return max(rules, key=lambda rule: sum(scores(rule, dev)))
 
 
 def dominance_frontier(vectors: dict[str, tuple[bool, ...]]) -> tuple[str, ...]:
     """항목별 엄격 지배 관계를 보여주는 단순한 교육용 파레토 계산."""
+    if len({len(vector) for vector in vectors.values()}) > 1:
+        raise ValueError("모든 후보를 같은 순서의 항목으로 평가해야 합니다")
     return tuple(
         name for name, vector in vectors.items()
         if not any(
@@ -70,6 +74,8 @@ def dominance_frontier(vectors: dict[str, tuple[bool, ...]]) -> tuple[str, ...]:
 def group_advantage(rewards: tuple[float, ...]) -> tuple[float, ...]:
     if not rewards:
         raise ValueError("그룹에는 적어도 한 개의 보상이 있어야 합니다")
+    if not all(isfinite(reward) for reward in rewards):
+        raise ValueError("보상은 유한한 수여야 합니다")
     center = mean(rewards)
     scale = pstdev(rewards)
     if scale == 0:
@@ -107,6 +113,18 @@ def check() -> None:
     low, middle, high = group_advantage((0.0, 0.5, 1.0))
     assert low < 0 < high and isclose(-low, high) and middle == 0
     assert group_advantage((0.4, 0.4, 0.4)) == (0.0, 0.0, 0.0)
+    try:
+        dominance_frontier({"A": (True,), "B": (True, False)})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("누락된 평가 항목을 비교했습니다")
+    try:
+        group_advantage((float("nan"), 1.0))
+    except ValueError as error:
+        assert str(error) == "보상은 유한한 수여야 합니다"
+    else:
+        raise AssertionError("유한하지 않은 보상을 처리했습니다")
     print("9주차 검사 통과")
 
 

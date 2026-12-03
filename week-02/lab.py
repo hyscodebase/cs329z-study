@@ -9,13 +9,17 @@ KNOWN_IDS = {"A7", "B2"}
 
 
 def normalize(weights: dict[str, float]) -> dict[str, float]:
-    total = sum(weights.values())
+    total = math.fsum(weights.values())
+    if total <= 0:
+        raise ValueError("total weight must be positive")
     return {key: value / total for key, value in weights.items()}
 
 
 def distribution(logits: dict[str, float], temperature: float) -> dict[str, float]:
-    if not logits or temperature <= 0:
-        raise ValueError("non-empty logits and positive temperature required")
+    if not math.isfinite(temperature) or temperature <= 0:
+        raise ValueError("temperature must be positive and finite")
+    if not logits or not all(math.isfinite(value) for value in logits.values()):
+        raise ValueError("a non-empty set of finite logits is required")
     maximum = max(logits.values())
     return normalize({key: math.exp((value - maximum) / temperature) for key, value in logits.items()})
 
@@ -30,7 +34,13 @@ def top_k(probabilities: dict[str, float], k: int) -> dict[str, float]:
 def top_p(probabilities: dict[str, float], p: float) -> dict[str, float]:
     if not 0 < p <= 1:
         raise ValueError("p must be in (0, 1]")
-    ranked = sorted(probabilities.items(), key=lambda item: item[1], reverse=True)
+    ranked = sorted(
+        ((key, value) for key, value in probabilities.items() if value > 0),
+        key=lambda item: item[1],
+        reverse=True,
+    )
+    if p == 1:
+        return normalize(dict(ranked))
     selected: dict[str, float] = {}
     total = 0.0
     for key, probability in ranked:
@@ -70,6 +80,7 @@ def check() -> None:
     assert cold["lookup"] > warm["lookup"]
     assert list(top_k(warm, 2)) == ["lookup", "ask"]
     assert len(top_p(cold, 0.80)) < len(top_p(warm, 0.80))
+    assert list(top_p({"common": 1.0, "rare": 1e-18, "zero": 0.0}, 1.0)) == ["common", "rare"]
     assert reusable_prefix(("a", "b"), ("a", "b", "c")) == 2
     assert reusable_prefix(("a", "b"), ("c", "a", "b")) == 0
     assert validate_lookup('{"intent":"lookup","item_id":"A7"}') == "accepted"

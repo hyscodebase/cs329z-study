@@ -15,7 +15,16 @@ class Observation:
 class Result:
     state: str
     item: str | None
-    trace: tuple[str, ...]
+    observations: tuple[tuple[str, Observation], ...]
+
+    @property
+    def trace(self) -> tuple[str, ...]:
+        """다음 판단에 필요한 필드만 보여주는 관측 표현."""
+        return tuple(
+            f"read {location}; item={observation.item or 'none'}; "
+            f"next={observation.moved_to or 'none'}"
+            for location, observation in self.observations
+        )
 
 
 CATALOG = {
@@ -33,25 +42,24 @@ def observe(location: str) -> Observation:
 def fixed_lookup(start: str) -> Result:
     observation = observe(start)
     state = "found" if observation.item else "not_found_at_planned_location"
-    return Result(state, observation.item, (f"read {start}",))
+    return Result(state, observation.item, ((start, observation),))
 
 
 def lookup_with_observations(start: str, limit: int = 3) -> Result:
     if limit < 1:
         raise ValueError("limit must be at least one")
 
-    trace = []
+    observations = []
     location = start
     for _ in range(limit):
         observation = observe(location)
-        trace.append(f"read {location}; next={observation.moved_to or 'none'}")
-        # Keep the action-relevant fields. The catalog note is omitted from the next context.
+        observations.append((location, observation))
         if observation.item:
-            return Result("found", observation.item, tuple(trace))
+            return Result("found", observation.item, tuple(observations))
         if not observation.moved_to:
-            return Result("missing", None, tuple(trace))
+            return Result("missing", None, tuple(observations))
         location = observation.moved_to
-    return Result("step_limit", None, tuple(trace))
+    return Result("step_limit", None, tuple(observations))
 
 
 def main() -> None:
@@ -63,7 +71,9 @@ def main() -> None:
         fixed = fixed_lookup(location)
         adaptive = lookup_with_observations(location)
         print(f"{location}: fixed={fixed.state}, adaptive={adaptive.state}, reads={len(adaptive.trace)}")
-        print("  " + " | ".join(adaptive.trace))
+        for (shelf, observation), context_line in zip(adaptive.observations, adaptive.trace):
+            print(f"  원본 {shelf}: {observation}")
+            print(f"  선택한 관찰 필드: {context_line}")
 
     if args.check:
         assert fixed_lookup("shelf:new").item == "Agent Notes"
@@ -73,6 +83,7 @@ def main() -> None:
         assert lookup_with_observations("shelf:old", limit=1).state == "step_limit"
         assert lookup_with_observations("shelf:nowhere").state == "missing"
         assert lookup_with_observations("shelf:loop1").state == "step_limit"
+        assert moved.observations[0][1].catalog_note == "catalog migration record"
         assert "catalog migration record" not in " ".join(moved.trace)
         print("week-06 checks passed")
 

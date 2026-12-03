@@ -24,7 +24,7 @@ class Event:
     value: str | None = None
 
     def __post_init__(self) -> None:
-        if self.action is Action.CONFIRM and not self.value:
+        if self.action is Action.CONFIRM and (self.value is None or not self.value.strip()):
             raise ValueError("확인된 선호에는 값이 필요합니다")
         if self.action is Action.RETRACT and self.value is not None:
             raise ValueError("철회는 값을 담지 않습니다")
@@ -104,6 +104,12 @@ def demonstrate() -> None:
 
 def check() -> None:
     store = seeded_store()
+    try:
+        Event("J-00", "지우", "study_time", date(2026, 10, 1), Action.CONFIRM, "   ")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("빈 선호가 확인된 사실로 처리됐습니다")
     assert store.retrieve("지우", "study_time", date(2026, 10, 8)) == Memory(
         "저녁", "J-01", date(2026, 10, 4)
     )

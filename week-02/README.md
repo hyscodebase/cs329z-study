@@ -68,4 +68,4 @@ Stanford Online 영상의 영어 CC와 강의 슬라이드를 대조했다. 영�
 2. 문맥의 맨 앞과 맨 끝에 같은 조각을 넣어 이전 문맥과 일치하는 접두부 길이를 비교한다.
 3. 작업 ID의 형식과 실제 작업 가능 여부를 구별하는 체크를 하나 더 추가한다.
 
-[실습 코드](lab.py) · [어려운 개념 점검](review.md) · [Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [Linear Attention](https://arxiv.org/abs/2006.16236) · [Context Engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+[실습 코드](lab.py) · [어려운 개념 점검](review.md) · [Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [Linear Attention](https://arxiv.org/abs/2006.16236) · [Context Engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)

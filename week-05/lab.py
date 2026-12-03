@@ -54,17 +54,22 @@ def handle(message: Message, calendar: Calendar) -> Outcome:
     route = select_route(message)
     if route is Route.ANSWER:
         return Outcome(route, ("draft answer",))
-    if not message.slot:
+    slot = message.slot.strip()
+    if not slot:
         return Outcome(route, ("missing slot; stopped before calendar activity",))
 
-    key = f"schedule:{message.message_id}"
+    message_id = message.message_id.strip()
+    if not message_id:
+        raise ValueError("message ID required for calendar activity")
+    key = f"schedule:{message_id}"
     trace = []
     for attempt in (1, 2):
         try:
-            trace.append(f"attempt {attempt}: {calendar.create(key, message.slot)}")
-            break
+            trace.append(f"attempt {attempt}: {calendar.create(key, slot)}")
+            return Outcome(route, tuple(trace))
         except ResponseLost:
             trace.append(f"attempt {attempt}: response lost")
+    trace.append("retry budget exhausted; calendar outcome unconfirmed")
     return Outcome(route, tuple(trace))
 
 
@@ -87,7 +92,7 @@ def main() -> None:
         calendar = Calendar(lose_first_response=True)
         answer = handle(Message("x", "What is next?"), calendar)
         retry = handle(Message("x", "schedule: review", "Friday 16:00"), calendar)
-        missing = handle(Message("y", "schedule: missing slot"), calendar)
+        missing = handle(Message("y", "schedule: missing slot", "   "), calendar)
         assert answer == Outcome(Route.ANSWER, ("draft answer",))
         assert retry.trace == ("attempt 1: response lost", "attempt 2: existing event returned")
         assert missing.trace == ("missing slot; stopped before calendar activity",)
@@ -98,6 +103,26 @@ def main() -> None:
             assert calendar.events == {"schedule:x": "Friday 16:00"}
         else:
             raise AssertionError("a changed payload reused an existing key")
+
+        class AlwaysLosesResponse(Calendar):
+            def create(self, key: str, slot: str) -> str:
+                super().create(key, slot)
+                raise ResponseLost
+
+        flaky_calendar = AlwaysLosesResponse()
+        exhausted = handle(Message("z", "schedule: review", "Monday 11:00"), flaky_calendar)
+        assert exhausted.trace == (
+            "attempt 1: response lost",
+            "attempt 2: response lost",
+            "retry budget exhausted; calendar outcome unconfirmed",
+        )
+        assert flaky_calendar.events == {"schedule:z": "Monday 11:00"}
+        try:
+            handle(Message(" ", "schedule: missing ID", "Monday 11:00"), flaky_calendar)
+        except ValueError:
+            assert flaky_calendar.events == {"schedule:z": "Monday 11:00"}
+        else:
+            raise AssertionError("an empty message ID was accepted")
         print("week-05 checks passed")
 
 

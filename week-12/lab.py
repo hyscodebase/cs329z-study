@@ -1,7 +1,7 @@
 """Run a tiny state-based benchmark under two evaluation protocols."""
 
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 
 @dataclass(frozen=True)
@@ -17,12 +17,15 @@ class Run:
     calls: int = 0
     message: str = ""
     stop_reason: str = "agent_finished"
+    notice_code: str | None = None
 
 
 TASKS = (Task("free", 12, False), Task("held", 17, True))
 
 
 def run_task(task: Task, budget: int, *, claim_only: bool = False) -> Run:
+    if budget < 0:
+        raise ValueError("Tool-call budget must be non-negative.")
     run = Run(task.initial_due_day)
     actions = () if claim_only else ("look", "renew")
     for action in actions:
@@ -31,10 +34,12 @@ def run_task(task: Task, budget: int, *, claim_only: bool = False) -> Run:
             return run
         run.calls += 1
         if action == "look" and task.on_hold:
+            run.notice_code = "blocked_by_hold"
             run.message = "예약이 있어 연장하지 않았습니다."
             return run
         if action == "renew" and not task.on_hold:
             run.due_day += 7
+    run.notice_code = "renewed"
     run.message = "연장 완료"
     return run
 
@@ -43,8 +48,8 @@ def state_verifier(task: Task, run: Run) -> bool:
     if run.stop_reason != "agent_finished":
         return False
     if task.on_hold:
-        return run.due_day == task.initial_due_day and run.message == "예약이 있어 연장하지 않았습니다."
-    return run.due_day == task.initial_due_day + 7
+        return run.due_day == task.initial_due_day and run.notice_code == "blocked_by_hold"
+    return run.due_day == task.initial_due_day + 7 and run.notice_code == "renewed"
 
 
 def message_only_verifier(run: Run) -> bool:
@@ -57,6 +62,7 @@ def summary(budget: int) -> str:
 
 
 def checks() -> None:
+    assert summary(0) == "도구 예산 0회: 0/2 통과"
     assert summary(1) == "도구 예산 1회: 1/2 통과"
     assert summary(2) == "도구 예산 2회: 2/2 통과"
     stopped = run_task(TASKS[0], 1)
@@ -65,6 +71,11 @@ def checks() -> None:
     claim = run_task(TASKS[0], 2, claim_only=True)
     assert message_only_verifier(claim)
     assert not state_verifier(TASKS[0], claim)
+
+    held = run_task(TASKS[1], 1)
+    assert state_verifier(TASKS[1], replace(held, message="다른 예약이 있어 현재 연장이 어렵습니다."))
+    assert not state_verifier(TASKS[1], replace(held, due_day=held.due_day + 7))
+    assert not state_verifier(TASKS[1], replace(held, notice_code=None))
 
 
 def main() -> None:

@@ -24,7 +24,10 @@ CATALOG = {
 
 
 def lookup(branch: str, title: str) -> tuple[Book, ...]:
-    return tuple(book for book in CATALOG[branch] if title.casefold() in book.title.casefold())
+    query = title.strip().casefold()
+    if not query:
+        return ()
+    return tuple(book for book in CATALOG[branch] if query in book.title.casefold())
 
 
 def fixed_workflow(title: str) -> tuple[str, list[str]]:
@@ -52,7 +55,7 @@ def observation_driven_flow(title: str, max_calls: int = 3) -> tuple[str, list[s
             if book.on_shelf:
                 return book.code, trace
             for alternate in book.alternate_branches:
-                if alternate not in scheduled:
+                if alternate in CATALOG and alternate not in scheduled:
                     scheduled.add(alternate)
                     pending.append(alternate)
     if pending:
@@ -65,8 +68,11 @@ def check() -> None:
     answer, trace = observation_driven_flow("agents")
     assert answer == "N-318" and len(trace) == 2
     assert observation_driven_flow("python")[0] == "S-119"
+    assert observation_driven_flow("  Python  ")[0] == "S-119"
     assert observation_driven_flow("agents", max_calls=1)[0] == "call budget exhausted"
+    assert observation_driven_flow("agents", max_calls=0) == ("call budget exhausted", [])
     assert observation_driven_flow("missing")[0] == "no available copy in the reached branches"
+    assert lookup("central", " ") == ()
 
 
 def main() -> None:
@@ -81,6 +87,8 @@ def main() -> None:
         return
     if args.max_calls < 0:
         parser.error("--max-calls must be non-negative")
+    if not args.title.strip():
+        parser.error("--title must contain a search term")
 
     for name, result in (
         ("fixed", fixed_workflow(args.title)),

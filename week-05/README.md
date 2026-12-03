@@ -81,6 +81,6 @@ Temporal에서 **workflow**는 진행 순서를 정하고 **activity**는 외부
 
 ## 실습
 
-`python3 week-05/lab.py`로 이메일 분기, 간헐 오류와 멱등 재시도를 관찰하고, `python3 week-05/lab.py --check`로 검증한다. 이 저장소에서 작성한 실습은 Python 표준 라이브러리로 캘린더 데모의 핵심 동작을 모델링한다. 실습의 캘린더는 실행 중의 메모리만 사용한다. 프레임워크 구현을 따라 하려면 Stanford의 Notebook을 사용한다. 공식 Notebook은 OpenRouter API 키와 모델 호출이 필요하다. [공식 Notebook 안내](https://github.com/cs329z/lecture5-frameworks)
+`python3 week-05/lab.py`로 이메일 분기, 간헐 오류와 멱등 재시도를 관찰하고, `python3 week-05/lab.py --check`로 검증한다. 이 저장소의 실습은 메시지 접두어로 경로를 정하고, 일정이 저장된 직후 응답이 끊겨도 같은 키로 재시도하는 모습을 보여준다. 재시도를 모두 사용해도 응답이 없으면 저장 성공을 확정하지 않고 확인이 필요한 상태를 기록한다. 실습의 캘린더는 실행 중의 메모리만 사용한다. 프레임워크 구현을 따라 하려면 Stanford의 Notebook을 사용한다. 공식 Notebook은 OpenRouter API 키와 모델 호출이 필요하다. [공식 Notebook 안내](https://github.com/cs329z/lecture5-frameworks)
 
 [복습 문제와 해설](review.md) · [이전 주차](../week-04/) · [다음 주차](../week-06/)

@@ -35,14 +35,17 @@ Stanford Online의 **Engineering AI Agents 1–14강**을 한 강의씩 공부�
 
 ## 실습 실행
 
-Python 3.10 이상에서 저장소 루트로 이동해 실행합니다. 주차별 코드는 Python 표준 라이브러리와 작은 학습용 데이터로 동작하므로 모델 API 키가 필요 없습니다. 강의에 등장하는 모델이나 프레임워크의 동작을 단순화한 실습은 각 노트에서 그 범위를 표시합니다.
+이 비공개 저장소에 접근할 수 있는 GitHub 계정으로 로그인한 뒤 내려받습니다. 아래 명령은 로그인된 GitHub CLI를 사용합니다. 이미 저장소를 내려받았다면 `cd`부터 실행합니다. [GitHub CLI 인증 안내](https://cli.github.com/manual/gh_auth_login)
 
 ```bash
-git clone https://github.com/hyscodebase/cs329z-study.git
+gh repo clone hyscodebase/cs329z-study
 cd cs329z-study
+python3 --version
 python3 week-01/lab.py
 python3 week-01/lab.py --check
 ```
+
+`python3 --version`이 3.10 이상인지 확인하세요. 주차별 명령은 저장소 루트에서 실행합니다. 실습은 Python 표준 라이브러리와 학습용 데이터로 동작합니다. 강의의 모델이나 프레임워크 동작을 단순화한 실습은 각 노트에서 그 범위를 표시합니다.
 
 ## 공식 과제로 이어서 공부하기
 

@@ -42,10 +42,12 @@ class Decision:
 APPROVED_ROOMS = {"A1", "B2"}
 
 
-def read_event(fields: dict[str, object], source: Source) -> Event:
+def read_event(fields: object, source: Source) -> Event:
     """Project a record onto typed fields. The caller supplies provenance."""
+    if not isinstance(fields, dict):
+        raise ValueError("expected an object record")
     event_id, room, hour = (fields[name] for name in ("event_id", "room", "hour"))
-    if not isinstance(event_id, str) or not event_id:
+    if not isinstance(event_id, str) or not event_id.strip():
         raise ValueError("invalid event id")
     if not isinstance(room, str) or room not in APPROVED_ROOMS:
         raise ValueError("unrecognized room")
@@ -60,6 +62,10 @@ def read_event(fields: dict[str, object], source: Source) -> Event:
 
 
 def decide(plan: Plan, event: Event) -> Decision:
+    if not isinstance(plan.audience, Visibility):
+        return Decision(False, "invalid_plan")
+    if not isinstance(event.source, Source) or not isinstance(event.visibility, Visibility):
+        return Decision(False, "invalid_record_metadata")
     if event.event_id != plan.event_id:
         return Decision(False, "event_mismatch")
     if plan.audience is Visibility.PUBLIC and (
@@ -70,7 +76,7 @@ def decide(plan: Plan, event: Event) -> Decision:
     return Decision(True, "preview_ready", f"{event.room} · {event.hour:02}:00")
 
 
-def preview(plan: Plan, fields: dict[str, object], source: Source) -> Decision:
+def preview(plan: Plan, fields: object, source: Source) -> Decision:
     try:
         event = read_event(fields, source)
     except (KeyError, ValueError):
@@ -123,7 +129,16 @@ def main() -> None:
         ]
         if actual != expected:
             raise SystemExit(f"Policy results changed: {actual!r}")
-        print("OK: six expected policy decisions")
+        public_plan = Plan("study-01", Visibility.PUBLIC)
+        internal_plan = Plan("study-01", Visibility.INTERNAL)
+        invalid_plan = Plan("study-01", "public")  # Simulate unchecked plan metadata.
+        record = {"event_id": "study-01", "room": "A1", "hour": 14, "visibility": "internal"}
+        blank_id = {**record, "event_id": "  "}
+        assert preview(public_plan, [], Source.VERIFIED_CATALOG) == Decision(False, "invalid_record")
+        assert preview(public_plan, blank_id, Source.VERIFIED_CATALOG) == Decision(False, "invalid_record")
+        assert preview(invalid_plan, record, Source.VERIFIED_CATALOG) == Decision(False, "invalid_plan")
+        assert preview(internal_plan, record, "unverified") == Decision(False, "invalid_record_metadata")
+        print("OK: policy decisions and malformed input checks")
 
 
 if __name__ == "__main__":

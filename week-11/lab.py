@@ -71,6 +71,9 @@ def checks() -> None:
         "현재 정책에서 상대 신호 없음",
         "현재 학습 후보",
     ]
+    assert classify(TaskRecord("검증 결과 누락", (), (True,), (0, 1))) == "사전 검증 부족"
+    assert classify(TaskRecord("롤아웃 한 건", (False,), (True,), (1,))) == "난이도 관측 부족"
+    assert group_advantages(()) == ()
     assert group_advantages((1, 0, 1, 0)) == (1.0, -1.0, 1.0, -1.0)
     assert group_advantages((1, 1)) == (0.0, 0.0)
     assert action_loss_mask(FAILED_TRACE) == (1, 1, 0, 0)
