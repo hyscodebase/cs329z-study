@@ -110,4 +110,6 @@ BetterTogether 연구에서처럼 프롬프트→가중치→프롬프트로 조
 
 `python3 week-09/lab.py`는 세 가지 결정적 분류 규칙의 dev 점수와 dev에서만 선택한 후보의 별도 test 점수를 출력하고, 작은 보상 그룹의 advantage를 계산한다. 규칙 기반 분류기를 사용한 학습 예시로, 탐색과 그룹 정규화의 원리를 수치로 검증한다. `python3 week-09/lab.py --check`에서 선택 규칙과 보상 그룹의 경계 사례를 확인한다.
 
-[복습 문제와 해설](review.md) · [이전 주차](../week-08/) · [다음 주차](../week-10/)
+[복습 문제와 해설](review.md)
+
+[이전 · 8주차](../week-08/README.md) · [전체 주차 목차](../README.md#주차별-강의와-복습) · [다음 · 10주차](../week-10/README.md)

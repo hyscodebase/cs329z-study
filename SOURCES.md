@@ -1,26 +1,26 @@
 # 강의 출처와 번호 대응표
 
-2026년 12월 3일 한국 시간 기준으로 확인했습니다. `주차`는 저장소의 학습 순서입니다. `Stanford 주차`는 Fall 2026 공식 일정의 실제 수업 주차입니다. 슬라이드 PDF 파일명의 번호는 게스트 강의까지 반영한 슬라이드 파일 번호여서, 10강 이후의 유튜브 번호와 차이가 있습니다. [공식 일정](https://cs329z.stanford.edu/) · [공식 일정 데이터](https://github.com/cs329z/cs329z.github.io/blob/main/data/schedule.json)
+2026년 12월 3일 한국 시간 기준으로 확인했습니다. 왼쪽의 강의 번호는 저장소의 학습 순서이고, 오른쪽의 주차와 날짜는 Stanford의 2026년 가을 학기 일정입니다. 슬라이드 PDF 파일명의 번호는 게스트 강의까지 반영한 슬라이드 파일 번호여서, 10강 이후의 유튜브 번호와 차이가 있습니다. [공식 일정](https://cs329z.stanford.edu/) · [공식 일정 데이터](https://github.com/cs329z/cs329z.github.io/blob/main/data/schedule.json)
 
-| 주차 | Stanford 주차 · 수업일 | 원본 영상 | 재생 시간 | 공식 슬라이드 | 노트에서 볼 내용 |
-| ---: | --- | --- | ---: | --- | --- |
-| 01 | 1 · 09-23 | [에이전트 시스템 소개](https://www.youtube.com/watch?v=DGI4vucR71w) | 1:09:36 | [PDF 01](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf) | [에이전트 구성 · 계획과 관찰](week-01/README.md) |
-| 02 | 2 · 09-28 | [개발자를 위한 LLM](https://www.youtube.com/watch?v=Vr1NzH8bT44) | 1:17:53 | [PDF 02](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf) | [KV 캐시 · prefill과 decode](week-02/README.md) |
-| 03 | 2 · 09-30 | [검색 증강 생성](https://www.youtube.com/watch?v=psLc-46GqY0) | 1:16:31 | [PDF 03](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf) | [ColBERT · 토큰별 MaxSim](week-03/README.md) |
-| 04 | 3 · 10-05 | [도구 호출과 MCP](https://www.youtube.com/watch?v=s0S38lz6O7M) | 1:19:15 | [PDF 04](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf) | [MCP 호스트·클라이언트·서버](week-04/README.md) |
-| 05 | 3 · 10-07 | [프레임워크와 오케스트레이션](https://www.youtube.com/watch?v=q0Q-Hy8TTps) | 1:17:14 | [PDF 05](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf) | [LangGraph · 도구 호출의 반복과 종료](week-05/README.md) |
-| 06 | 4 · 10-12 | [설계 패턴과 스캐폴드](https://www.youtube.com/watch?v=JC_pLC5EX_w) | 1:16:51 | [PDF 06](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf) | [관찰 마스킹 · 압축과 원기록 비교](week-06/README.md) |
-| 07 | 4 · 10-14 | [메모리 아키텍처](https://www.youtube.com/watch?v=qh5tP6PBZ6U) | 1:18:54 | [PDF 07](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf) | [MemGPT · 현재 문맥과 장기 저장소](week-07/README.md) |
-| 08 | 5 · 10-19 | [멀티에이전트 시스템](https://www.youtube.com/watch?v=TlX_ft_PQIM) | 1:18:55 | [PDF 08](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf) | [하이브리드 오케스트레이션](week-08/README.md) |
-| 09 | 5 · 10-21 | [최적화](https://www.youtube.com/watch?v=e_m99aR7_3Q) | 1:20:34 | [PDF 09](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf) | [GRPO · 한 입력에서 여러 응답 비교](week-09/README.md) |
-| 특강 | 6 · 10-26 | [Terminal-Bench](https://www.youtube.com/watch?v=7GW-9ug2nvw) | 1:13:23 | [PDF 10](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf) | [포스터 복원 · 환경의 후보 재료](week-10/terminal-bench.md) |
-| 10 | 6 · 10-28 | [에이전트에 필요한 데이터](https://www.youtube.com/watch?v=HbgZFwWj4vY) | 1:24:37 | [PDF 11](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf) | [도구 궤적의 손실 마스크 · SFT와 RL](week-10/README.md) |
-| 11 | 7 · 11-02 | [데이터 선별과 품질](https://www.youtube.com/watch?v=y2cwbmOy12U) | 1:14:57 | [PDF 12](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf) | [과제 선별 · 그룹 안의 보상 편차](week-11/README.md) |
-| 12 | 7 · 11-04 | [평가와 벤치마크](https://www.youtube.com/watch?v=_iVIugwpiUI) | 1:21:11 | [PDF 13](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf) | [환경의 현실성 · 검증 방식의 두 축](week-12/README.md) |
-| 특강 | 8 · 11-09 | [Andrew Ng 대담](https://www.youtube.com/watch?v=aDHf1r6ZZRA) | 1:10:50 | 공식 일정에 링크 없음 | [오류 분석 · 코드 리뷰 · 교육 대담](week-13/andrew-ng.md) |
-| 13 | 8 · 11-11 | [LLM 심사와 평가 인프라](https://www.youtube.com/watch?v=J61-q-mk9y0) | 1:20:02 | [PDF 15](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf) | [점수와 쌍대 비교 · 반복 실행 신뢰도](week-13/README.md) |
-| 특강 | 9 · 11-16 | [SWE-bench](https://www.youtube.com/watch?v=heiGKFgvJvk) | 1:22:20 | 공식 일정에 링크 없음 | [PR과 수정 전후 테스트 · 논문 그림 1](week-14/guest-swe-bench.md) |
-| 14 | 9 · 11-18 | [에이전트 안전](https://www.youtube.com/watch?v=svGRZtwuUs4) | 1:17:10 | [PDF 17](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf) | [기억·보상과 담합 · Dual LLM](week-14/README.md) |
+| 강의와 학습 노트 | 수업 일정과 원자료 |
+| --- | --- |
+| **01강 · 에이전트 시스템 소개**<br>[에이전트 구성 · 계획과 관찰](week-01/README.md) | 1주차 · 9월 23일<br>[영상 1:09:36](https://www.youtube.com/watch?v=DGI4vucR71w) · [슬라이드 01](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf) |
+| **02강 · 개발자를 위한 LLM**<br>[KV 캐시 · prefill과 decode](week-02/README.md) | 2주차 · 9월 28일<br>[영상 1:17:53](https://www.youtube.com/watch?v=Vr1NzH8bT44) · [슬라이드 02](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf) |
+| **03강 · 검색 증강 생성**<br>[ColBERT · 토큰별 MaxSim](week-03/README.md) | 2주차 · 9월 30일<br>[영상 1:16:31](https://www.youtube.com/watch?v=psLc-46GqY0) · [슬라이드 03](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf) |
+| **04강 · 도구 호출과 MCP**<br>[MCP 호스트·클라이언트·서버](week-04/README.md) | 3주차 · 10월 5일<br>[영상 1:19:15](https://www.youtube.com/watch?v=s0S38lz6O7M) · [슬라이드 04](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf) |
+| **05강 · 프레임워크와 오케스트레이션**<br>[LangGraph · 도구 호출의 반복과 종료](week-05/README.md) | 3주차 · 10월 7일<br>[영상 1:17:14](https://www.youtube.com/watch?v=q0Q-Hy8TTps) · [슬라이드 05](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf) |
+| **06강 · 설계 패턴과 스캐폴드**<br>[관찰 마스킹 · 압축과 원기록 비교](week-06/README.md) | 4주차 · 10월 12일<br>[영상 1:16:51](https://www.youtube.com/watch?v=JC_pLC5EX_w) · [슬라이드 06](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf) |
+| **07강 · 메모리 아키텍처**<br>[MemGPT · 현재 문맥과 장기 저장소](week-07/README.md) | 4주차 · 10월 14일<br>[영상 1:18:54](https://www.youtube.com/watch?v=qh5tP6PBZ6U) · [슬라이드 07](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf) |
+| **08강 · 멀티에이전트 시스템**<br>[하이브리드 오케스트레이션](week-08/README.md) | 5주차 · 10월 19일<br>[영상 1:18:55](https://www.youtube.com/watch?v=TlX_ft_PQIM) · [슬라이드 08](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf) |
+| **09강 · 최적화**<br>[GRPO · 한 입력에서 여러 응답 비교](week-09/README.md) | 5주차 · 10월 21일<br>[영상 1:20:34](https://www.youtube.com/watch?v=e_m99aR7_3Q) · [슬라이드 09](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf) |
+| **특강 · Terminal-Bench**<br>[포스터 복원 · 환경의 후보 재료](week-10/terminal-bench.md) | 6주차 · 10월 26일<br>[영상 1:13:23](https://www.youtube.com/watch?v=7GW-9ug2nvw) · [슬라이드 10](https://web.stanford.edu/class/cs329z/slides/lecture10.pdf) |
+| **10강 · 에이전트에 필요한 데이터**<br>[도구 궤적의 손실 마스크 · SFT와 RL](week-10/README.md) | 6주차 · 10월 28일<br>[영상 1:24:37](https://www.youtube.com/watch?v=HbgZFwWj4vY) · [슬라이드 11](https://web.stanford.edu/class/cs329z/slides/lecture11.pdf) |
+| **11강 · 데이터 선별과 품질**<br>[과제 선별 · 그룹 안의 보상 편차](week-11/README.md) | 7주차 · 11월 2일<br>[영상 1:14:57](https://www.youtube.com/watch?v=y2cwbmOy12U) · [슬라이드 12](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf) |
+| **12강 · 평가와 벤치마크**<br>[환경의 현실성 · 검증 방식의 두 축](week-12/README.md) | 7주차 · 11월 4일<br>[영상 1:21:11](https://www.youtube.com/watch?v=_iVIugwpiUI) · [슬라이드 13](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf) |
+| **특강 · Andrew Ng 대담**<br>[오류 분석 · 코드 리뷰 · 교육 대담](week-13/andrew-ng.md) | 8주차 · 11월 9일<br>[영상 1:10:50](https://www.youtube.com/watch?v=aDHf1r6ZZRA) · 공식 일정에 슬라이드 링크 없음 |
+| **13강 · LLM 심사와 평가 인프라**<br>[점수와 쌍대 비교 · 반복 실행 신뢰도](week-13/README.md) | 8주차 · 11월 11일<br>[영상 1:20:02](https://www.youtube.com/watch?v=J61-q-mk9y0) · [슬라이드 15](https://web.stanford.edu/class/cs329z/slides/lecture15.pdf) |
+| **특강 · SWE-bench**<br>[PR과 수정 전후 테스트 · 논문 그림 1](week-14/guest-swe-bench.md) | 9주차 · 11월 16일<br>[영상 1:22:20](https://www.youtube.com/watch?v=heiGKFgvJvk) · 공식 일정에 슬라이드 링크 없음 |
+| **14강 · 에이전트 안전**<br>[기억·보상과 담합 · Dual LLM](week-14/README.md) | 9주차 · 11월 18일<br>[영상 1:17:10](https://www.youtube.com/watch?v=svGRZtwuUs4) · [슬라이드 17](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf) |
 
 ## 자막과 영상 시점
 

@@ -102,9 +102,11 @@ mini-SWE-agent의 독립 실행은 프로세스를 매번 시작하는 구조여
 
 ## 5. 실행을 이어가는 장치와 실행을 관찰하는 장치
 
-Temporal에서 **workflow**는 진행 순서를 정하고 **activity**는 외부 호출처럼 실패할 수 있는 작업을 수행한다. 서버가 작업 큐와 실행 이력을 관리하고 worker가 코드를 실행한다. 영상에서는 이모지 고르기를 세 번 재시도한 뒤 일정 등록에 성공한 이력을 UI에서 보여 준다. 타이머와 서버 기반 코드 설명은 공식 슬라이드의 보충 자료다. Ryan은 시간 관계상 Temporal 코드 데모를 건너뛰고 결과 화면을 확인했다. MLflow, LangSmith, Langfuse는 추적과 관측 도구 사례며 운영 트레이스의 입출력, 지연, 시도 횟수와 상태를 연결해 오류를 좁힐 수 있다. [1:05:16 재시도 횟수](https://youtu.be/q0Q-Hy8TTps?t=3916) · [1:07:52 코드 데모 생략 안내](https://youtu.be/q0Q-Hy8TTps?t=4072) · [공식 슬라이드 112–117쪽 서버·타이머 보충](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=112)
+Temporal에서 **workflow**는 진행 순서를 정하고, **activity**는 외부 호출처럼 실패할 수 있는 작업을 수행한다. 서버가 작업 큐와 실행 이력을 관리하고 worker가 코드를 실행한다. 타이머와 서버를 설정하는 코드는 공식 슬라이드에서 확인할 수 있다. [공식 슬라이드 112–117쪽](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=112)
 
-강의 초반의 신뢰성 질의응답이 이 지점과 연결된다. 장기 작업 벤치마크의 세로축은 사람에게 걸리는 시간이었다. 그 축이 에이전트의 실시간 소요를 직접 나타내는지부터 점검해야 한다. Ryan은 Temporal 코드를 줄마다 설명하는 대신 로컬 UI에서 이력과 재시도 경로를 시연했다. 이력에서 일정 추출은 성공했고 이모지 고르기가 반복된 후 등록을 진행한 것을 볼 수 있다. MLflow와 LangSmith의 실행 단위 입출력·토큰·지연 표시와 Langfuse의 시간에 따른 비용·품질 관찰이 연결된다. [1:02:44 벤치마크 축](https://youtu.be/q0Q-Hy8TTps?t=3764) · [1:05:28 재시도 이력](https://youtu.be/q0Q-Hy8TTps?t=3928) · [1:06:21 관측 도구](https://youtu.be/q0Q-Hy8TTps?t=3981)
+영상의 Temporal UI에서는 ‘일정 추출 성공 → 이모지 선택 세 번 재시도 → 일정 등록 성공’ 순으로 실행 이력을 확인한다. Ryan은 시간 관계상 Temporal 코드 데모를 건너뛰었다. [1:05:28 재시도 이력](https://youtu.be/q0Q-Hy8TTps?t=3928) · [1:07:52 코드 데모 생략 안내](https://youtu.be/q0Q-Hy8TTps?t=4072)
+
+MLflow와 LangSmith는 실행별 입출력·토큰·지연을, Langfuse는 시간에 따른 비용과 품질을 관측하는 사례로 등장한다. 실패한 실행을 조사할 때는 재시도 횟수, 도구 응답, 최종 상태를 같은 실행 ID로 연결해 본다. 장기 작업 벤치마크의 사람 기준 과업 시간과 운영 트레이스에서 측정한 에이전트 지연은 따로 읽는다. [1:02:44 벤치마크의 시간 기준](https://youtu.be/q0Q-Hy8TTps?t=3764) · [1:06:21 관측 도구](https://youtu.be/q0Q-Hy8TTps?t=3981)
 
 학습 예로 캘린더 서비스가 등록을 완료한 직후 응답이 끊겼다면 실행기는 실패로 인식할 수 있다. 재시도에 같은 멱등 키를 보내고 저장소에서 같은 작업인지 확인하면 두 번째 일정이 생기지 않는다. 키 재사용이 다른 데이터에 쓰였다면 충돌을 보고해야 한다. 재시도 횟수와 최대 지연, 반복해도 소용없는 영구 오류의 처리를 별도로 설계한다. [영상 62:17](https://youtu.be/q0Q-Hy8TTps?t=3737) · [영상 64:49](https://youtu.be/q0Q-Hy8TTps?t=3889) · [영상 66:21](https://youtu.be/q0Q-Hy8TTps?t=3981) · [슬라이드 92–122](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=92)
 
@@ -118,4 +120,6 @@ Ryan은 동일한 캘린더라도 특정 입력의 자동 등록은 워크플로
 
 `python3 week-05/lab.py`로 이메일 분기, 간헐 오류와 멱등 재시도를 관찰하고, `python3 week-05/lab.py --check`로 검증한다. 이 저장소의 실습은 메시지 접두어로 경로를 정하고, 일정이 저장된 직후 응답이 끊겨도 같은 키로 재시도하는 모습을 보여준다. 재시도를 모두 사용해도 응답이 없으면 저장 성공을 확정하지 않고 확인이 필요한 상태를 기록한다. 실습의 캘린더는 실행 중의 메모리만 사용한다. 프레임워크 구현을 따라 하려면 Stanford의 Notebook을 사용한다. 공식 Notebook은 OpenRouter API 키와 모델 호출이 필요하다. [공식 Notebook 안내](https://github.com/cs329z/lecture5-frameworks)
 
-[복습 문제와 해설](review.md) · [이전 주차](../week-04/) · [다음 주차](../week-06/)
+[복습 문제와 해설](review.md)
+
+[이전 · 4주차](../week-04/README.md) · [전체 주차 목차](../README.md#주차별-강의와-복습) · [다음 · 6주차](../week-06/README.md)
