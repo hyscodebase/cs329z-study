@@ -1,8 +1,8 @@
 # Stanford CS329Z · AI 에이전트 엔지니어링 14주 학습 노트
 
-Stanford Online의 **Engineering AI Agents 1~14강**을 한 강의씩 공부할 수 있도록 만든 한국어 학습 자료입니다. 강의 영상의 영어 자막과 공식 슬라이드를 대조해 개념, 강사의 사례, 질문과 답변을 정리했습니다. 학습용 예제와 실습은 별도로 구성했습니다. [Stanford 강의 일정](https://cs329z.stanford.edu/) · [Stanford Online 재생목록](https://www.youtube.com/playlist?list=PLPRcF5HR02_U)
+Stanford Online의 **Engineering AI Agents 1–14강**을 한 강의씩 공부할 수 있도록 만든 한국어 학습 자료입니다. 강의 영상의 영어 자막과 공식 슬라이드를 대조해 개념, 강사의 사례, 질문과 답변을 정리했습니다. 학습용 예제와 실습은 별도로 구성했습니다. [Stanford 강의 일정](https://cs329z.stanford.edu/) · [Stanford Online 재생목록](https://www.youtube.com/playlist?list=PLPRcF5HR02_U)
 
-이 저장소의 `week-01`~`week-14`는 **유튜브의 Lecture 1~14를 기준으로 한 자율학습 주차**입니다. Stanford는 한 주에 여러 강의를 진행하기 때문에, 유튜브 14강은 학기 일정상 9주차 수업입니다. 보충 특강 3편은 함께 공부하기 좋은 주차에 넣었습니다. [영상·슬라이드 출처표](SOURCES.md)
+이 저장소의 `week-01`부터 `week-14`까지는 **유튜브 1–14강을 기준으로 한 자율학습 주차**입니다. Stanford는 한 주에 여러 강의를 진행하기 때문에, 유튜브 14강은 학기 일정상 9주차 수업입니다. 보충 특강 3편은 함께 공부하기 좋은 주차에 넣었습니다. [영상·슬라이드 출처표](SOURCES.md)
 
 ## 공부 순서
 
@@ -46,6 +46,6 @@ python3 week-01/lab.py --check
 
 ## 공식 과제로 이어서 공부하기
 
-- **하네스 만들기**는 3~6주차를 복습할 때 함께 보면 좋습니다. 검색, 도구 호출, 실행 루프를 어떤 경계로 나눌지 먼저 적고 구현을 읽습니다. [Stanford 과제 1](https://github.com/cs329z/assignment1-harness)
-- **평가 과제 만들기**는 10~13주차에 연결됩니다. 초기 상태, 정답 판정, 실행 비용, 실패 사례를 같은 기록으로 남기면 실험을 비교할 수 있습니다. [Stanford 과제 2](https://github.com/cs329z/assignment2-evals)
+- **하네스 만들기**는 3–6주차를 복습할 때 함께 보면 좋습니다. 검색, 도구 호출, 실행 루프를 어떤 경계로 나눌지 먼저 적고 구현을 읽습니다. [Stanford 과제 1](https://github.com/cs329z/assignment1-harness)
+- **평가 과제 만들기**는 10–13주차에 연결됩니다. 초기 상태, 정답 판정, 실행 비용, 실패 사례를 같은 기록으로 남기면 실험을 비교할 수 있습니다. [Stanford 과제 2](https://github.com/cs329z/assignment2-evals)
 - **논문 발표**는 관심 주차의 논문 하나를 골라 문제 정의, 기준선, 주장에 필요한 증거, 남은 한계까지 설명하는 연습에 활용할 수 있습니다. [Stanford 논문 발표 안내](https://web.stanford.edu/class/cs329z/assignments/paper_video.pdf)
