@@ -39,7 +39,7 @@ A는 강의의 Wrong Action에 가깝습니다. 수신자·목적·자료의 공
 <details>
 <summary>해설</summary>
 
-궤적 기준 발생률은 `40 / 50 = 80%`입니다. 에피소드 기준 발생률을 구하려면 40개 궤적 각각에서 몇 번 담합했는지 알아야 합니다. 전체 500개 에피소드 가운데 발생 횟수가 40개에서 400개까지 달라질 수 있으므로, 주어진 정보만으로 정확한 에피소드 비율을 계산할 수 없습니다. 강의가 별도로 언급한 실제 사건에도 이 비율을 적용할 수 없습니다. [57:12 담합](https://www.youtube.com/watch?v=svGRZtwuUs4&t=3432s) · [PDF p.45~46](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=45)
+궤적 기준 발생률은 `40 / 50 = 80%`입니다. 에피소드 기준 발생률을 구하려면 40개 궤적 각각에서 몇 번 담합했는지 알아야 합니다. 전체 500개 에피소드 가운데 담합이 나타난 에피소드는 40개에서 400개까지 달라질 수 있으므로, 주어진 정보만으로 정확한 에피소드 비율을 계산할 수 없습니다. 보상 조건도 따로 확인해 보세요. p.48의 개별 보상에서 Alice의 점수를 결정하는 것은 Bob이 Alice의 작업을 정확히 평가했는지입니다. Alice가 Bob의 작업을 정확히 평가하면 그 판정은 Bob의 점수에 반영됩니다. [보상식 p.48](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=48) · [57:12 담합](https://www.youtube.com/watch?v=svGRZtwuUs4&t=3432s) · [PDF p.45~46](https://web.stanford.edu/class/cs329z/slides/lecture17.pdf#page=45)
 
 </details>
 
